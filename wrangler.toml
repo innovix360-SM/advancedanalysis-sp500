@@ -1,0 +1,15 @@
+name = "advancedanalysis-sp500"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+[triggers]
+# Mon–Fri only: market open (9:00 AM ET = 14:00 UTC) + pre-close (3:30 PM ET = 20:30 UTC)
+crons = ["0 14,20 * * 1-5"]
+
+[vars]
+SUPABASE_URL      = "https://enfiyqtbgoxvryuubeuu.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_tKgYTEoZj8TQq-QzPLf7ZA_u_QKH_W-"
+
+# Secrets (set via: npx wrangler secret put <NAME>):
+#   BOT_TOKEN            — same Telegram bot token as the signal bot
+#   SUPABASE_SERVICE_KEY — for cross dedup (optional but recommended)
